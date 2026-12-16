@@ -27,6 +27,8 @@ for extra in (root / "src").iterdir():  # widget.json 등 HTML 외 파일은 그
     if extra.is_file() and extra.suffix != ".html":
         shutil.copy(extra, out / extra.name)
 shutil.copy(root / "manifest.webmanifest", out)
+if (root / "src" / "widget.json").exists():
+    shutil.copy(root / "src" / "widget.json", out)  # 아이폰 위젯 데이터
 shutil.copytree(root / "icons", out / "icons")
 (out / ".nojekyll").write_text("")
 print("built", sorted(p.name for p in out.iterdir()))
