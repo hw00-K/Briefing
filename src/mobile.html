@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모닝 브리핑 모바일</title>
+<meta name="claude:search" content="매일 아침 갱신되는 한국어 인포그래픽 브리핑. 미국·한국 증시 등락 막대, 업종 히트맵, 수급 그래프, 이번 주 일정, 분야별 한 줄 뉴스, 관심 기업 카드, 추천 도서 카드를 휴대폰 세로 화면에 맞춘 한 줄 스크롤과 하단 탭으로 보여 주고 논문 동향은 별도 탭에 담는다.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--p:#1a1c1f;--p2:#23262a;--ink:#eceae6;--mute:#9a9893;--rule:#ffffff1f;--up:#ff5a5f;--dn:#4d9bff;--ac:#4fc1c9;--hl:#ff8fab}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 "Libre Franklin","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--ac)}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:12px}
+h3{font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px 20px}
+.top .d{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:2px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);overflow-x:auto}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-bottom-color:var(--ac)}
+nav a:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.up{color:var(--up)}.dn{color:var(--dn)}.m{color:var(--mute)}
+.g{display:grid;gap:12px}
+.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pn{background:var(--p);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi em{font-style:normal;font-weight:700;font-size:15px}
+.hd{font-size:clamp(17px,2vw,20px);font-weight:700;margin:14px 0 0;color:var(--ink)}
+.hd i{font-style:normal;color:var(--hl)}
+.row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:13.5px;padding:2px 0}
+.tr{position:relative;height:14px}
+.tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule)}
+.tr i{position:absolute;top:0;height:14px;border-radius:2px}
+.v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--mute);margin:8px 0 2px;font-weight:600}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.heat div{border-radius:6px;padding:10px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+.heat b{font-size:20px;font-variant-numeric:tabular-nums}
+.heat span{font-size:13px}
+.flow .row{grid-template-columns:3.5em minmax(0,1fr) 5.2em}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.cal div{background:var(--p2);border-radius:6px;padding:8px 10px;font-size:13.5px;border-top:3px solid var(--ac)}
+.cal b{display:block;font-size:15px}
+.nw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px}
+.nw div{background:var(--p);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:20px;background:var(--p2);color:var(--ac);white-space:nowrap}
+.nw p{margin:0;font-size:14.5px}
+.co{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.co .pn{display:flex;flex-direction:column;gap:6px}
+.co .px{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.co .px b{font-size:20px;font-variant-numeric:tabular-nums}
+.co ul{margin:0;padding-left:1em;font-size:13.5px;color:#cfccc6}
+.co li{margin:2px 0}
+.tl{display:flex;gap:0;margin:4px 0}
+.tl div{flex:1;border-top:3px solid var(--ac);padding-top:4px;font-size:12.5px;position:relative}
+.tl div::before{content:"";position:absolute;top:-7px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ac)}
+.tl b{display:block;font-size:13px}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.bk .pn{display:flex;flex-direction:column;gap:6px}
+.st{display:flex;flex-wrap:wrap;gap:4px}
+.st span{font-size:12.5px;background:var(--p2);border-radius:4px;padding:2px 7px}
+.bar{height:6px;background:var(--p2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hl)}
+.bk p,.pp p{margin:0;font-size:14px}
+.why{color:var(--ac)}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+.pp .pn{display:flex;flex-direction:column;gap:7px}
+.pp h3 a{color:var(--ink);text-decoration:none}
+.big{font-size:28px;font-weight:800;color:var(--hl);line-height:1}
+.dl{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:1px 8px;font-size:13px;color:#cfccc6}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+.src{font-size:12.5px;color:var(--mute);margin-top:10px}
+.src a{color:var(--mute)}
+.view[hidden]{display:none}
+.lg{display:flex;gap:12px;font-size:12.5px;color:var(--mute);margin-top:4px}
+footer{font-size:12.5px;color:var(--mute)}
+
+/* mobile vertical */
+body{font-size:15px}
+.wrap{max-width:480px}
+.band{padding-left:16px;padding-right:16px;padding-block:18px}
+.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c2,.c3,.nw,.co,.bk,.pp{grid-template-columns:minmax(0,1fr)}
+.heat{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top{flex-direction:column;align-items:flex-start}
+h1{font-size:30px}
+nav{top:auto;bottom:0;position:fixed;left:0;right:0;border-top:1px solid var(--rule);border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .scroll{justify-content:space-between;padding:0 8px;max-width:480px}
+nav a{padding:0 8px;border-bottom:0;border-top:3px solid transparent}
+nav a.on{border-top-color:var(--ac)}
+footer{padding-bottom:80px}
+.tl{flex-wrap:wrap;row-gap:14px}.tl div{flex:1 1 30%}
+.row{grid-template-columns:6.2em minmax(0,1fr) 3.8em}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:12px"><div class="wrap top">
+ <h1>모닝 브리핑</h1>
+ <div class="d">2026.12.16 수 · 제1호 · 매일 07시 갱신</div>
+</div></header>
+
+<nav><div class="scroll">
+ <a href="#mkt">증시</a><a href="#news">뉴스</a><a href="#co">기업</a><a href="#books">책</a><a href="#papers">논문</a>
+</div></nav>
+
+<main>
+<div class="view" id="v-main">
+
+<section class="band" id="mkt"><div class="wrap">
+ <div class="g k4" id="kpi"></div>
+ <p class="hd">AI 투자 회수 우려 + 엔비디아 중국 출하 중단 → <i>반도체 동반 약세, 코스피 5000선 붕괴 출발</i></p>
+ <div class="g c2" style="margin-top:14px">
+  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/15 · 한 12/15 종가</span></div><div id="bars"></div></div>
+  <div class="g" style="align-content:start">
+   <div class="pn"><h3>국내 업종 온도</h3><div class="lg"><span>대표 종목 평균 · 반도체·바이오·조선 12/16 장 초반, 정유 12/14, 로봇·2차전지 12/15</span></div><div class="heat" id="heat" style="margin-top:8px"></div></div>
+   <div class="pn flow"><h3>코스피 수급 (12/15)</h3><div id="flow" style="margin-top:6px"></div><div class="lg"><span>외국인 8거래일 연속 순매도</span></div></div>
+   <div class="pn"><h3>이번 주 변수</h3><div class="cal" id="cal" style="margin-top:8px"></div></div>
+  </div>
+ </div>
+ <p class="src">출처: <a href="https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/">Motley Fool</a> · <a href="https://finance.biggo.com/news/3024c441-aa54-4b64-b38c-3dac2bdb58f0">BigGo</a> · <a href="https://www.joongangenews.com/news/articleView.html?idxno=571258">중앙이코노미</a> · <a href="https://biz.heraldcorp.com/article/10970829">헤럴드경제</a> · <a href="https://www.etoday.co.kr/news/view/2661479">이투데이</a> · <a href="https://www.etoday.co.kr/news/view/2660384">이투데이</a> · 테슬라 시세는 참고치, MaxLinear 종가 미확인</p>
+</div></section>
+
+<section class="band" id="news" style="background:#0c0d0f"><div class="wrap">
+ <h2>뉴스 한 줄</h2>
+ <div class="nw" id="nw"></div>
+ <p class="src">출처: <a href="https://ia.finez.co.kr/26667">주요뉴스 종합</a> · <a href="https://www.nasdaq.com/articles/stock-market-news-dec-15-2026">Nasdaq</a> · <a href="https://singularityhub.com/2026/12/07/fda-approves-pivotal-clinical-trial-for-neuralinks-brain-computer-interface/">SingularityHub</a> · <a href="https://newsweek.com/nasa-reveals-new-plan-to-help-astronauts-return-to-the-moon-12820409">Newsweek</a> · <a href="https://zdnet.co.kr/view/?no=20261213223059">지디넷</a> · <a href="https://news.mtn.co.kr/article/2026121219225329357">MTN</a> · <a href="https://arrow-ai.us/blog/ai-news-december-2026">AI News</a></p>
+</div></section>
+
+<section class="band" id="co"><div class="wrap">
+ <h2>기업</h2>
+ <div class="co" id="cos"></div>
+ <p class="src">출처: <a href="https://aiweekly.co/ai-news-today/anthropic-news">AI Weekly</a> · <a href="https://www.trendforce.com/news/2026/12/14/news-openai-delays-first-ai-hardware-reveal-from-2026-to-2027-sets-up-first-china-subsidiary/">TrendForce</a> · <a href="https://www.businesstoday.in/world/story/missed-nvidia-for-like-2-weeks-nvidia-ceo-jensen-huang-returns-to-gtc-spotlight-570878-2026-12-03">Business Today</a> · <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek</a> · <a href="https://finviz.com/news/406814/maxlinear-inc-announces-third-quarter-2026-financial-results">MaxLinear</a> · <a href="https://zdnet.co.kr/view/?no=20260123083513">지디넷</a> · <a href="https://platum.kr/archives/290767">플래텀</a> · <a href="https://view.asiae.co.kr/en/article/2026111214035278753">아시아경제</a></p>
+</div></section>
+
+<section class="band" id="books" style="background:#0c0d0f"><div class="wrap">
+ <h2>책</h2>
+ <div class="bk" id="bk"></div>
+ <p class="src">쪽수·가격은 서점 표기. '미확인'은 다음 호에서 보강.</p>
+</div></section>
+
+</div>
+
+<div class="view" id="v-papers" hidden>
+<section class="band"><div class="wrap">
+ <h2 style="font-size:clamp(24px,3vw,32px)">논문 동향</h2>
+ <div class="g k4" id="trend"></div>
+ <h2 style="margin-top:22px">이번 주 논문 8편</h2>
+ <div class="pp" id="pp"></div>
+ <p class="src">출처: arXiv · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375540/">PMC</a> · <a href="https://www.eurekalert.org/news-releases/1145279">EurekAlert</a> · <a href="https://arxivnews.org/en/articles/c1f0311e-8be3-4f0f-ae11-a24d1d958cbe">arXivNews</a> · 12월 신규 프리프린트는 인용 집계 전</p>
+</div></section>
+</div>
+</main>
+
+<footer class="band"><div class="wrap">공개 보도·공시·학술 DB 기준, 매일 오전 7시(KST) 갱신. 투자 권유 아님.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
+const cl=v=>v>0?'up':v<0?'dn':'m';
+
+$('kpi').innerHTML=[['S&amp;P 500','6,893',-1.30],['나스닥','23,106',-0.87],['코스피 12/15','5,010',-2.36],['코스피 12/16 개장','4,867',-2.86],['원/달러','1,344.4',1.67],['엔비디아','$119.22',-3.56]].map(([n,v,c])=>`<div class="pn kpi"><span>${n}</span><b>${v}</b><em class="${cl(n==='원/달러'?-c:c)}">${n==='원/달러'?'+22.1원':sg(c)}</em></div>`).join('');
+
+const bars=[['미국',[['오라클',9.86],['AMD',1.78],['테슬라',1.0],['브로드컴',0.53],['메타',-0.2],['MS',-1.4],['알파벳',-1.6],['엔비디아',-3.56]]],['한국',[['레인보우로보',7.98],['코스닥',0.86],['LG엔솔',0.72],['삼성전자',-2.17],['코스피',-2.36],['SK하이닉스',-3.02],['셀트리온',-5.08],['삼성바이오',-6.25]]]];
+$('bars').innerHTML=bars.map(([g,r])=>`<div class="sub">${g}</div>`+r.map(([n,v])=>{const w=Math.min(Math.abs(v)/10*50,50),p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${sg(v)}</span></div>`}).join('')).join('');
+
+const heat=[['반도체',-3.3,'하이닉스 −4.2'],['바이오',-3.2,'삼바·셀트리온'],['조선',-3.5,'HD현대 −4.2'],['정유',-3.9,'S-Oil −4.9'],['로봇',8.0,'레인보우 +8.0'],['2차전지',0.7,'LG엔솔']];
+$('heat').innerHTML=heat.map(([n,v,s])=>{const a=Math.min(Math.abs(v)/8,1)*.75+.15,c=v>=0?`rgba(255,90,95,${a})`:`rgba(77,155,255,${a})`;return `<div style="background:${c}"><span>${n}</span><b>${sg(v)}</b><span>${s}</span></div>`}).join('');
+
+const fl=[['외국인',-2.80],['개인',1.69],['기관',0.30]];
+$('flow').innerHTML=fl.map(([n,v])=>{const w=Math.abs(v)/3*50,p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${v>0?'+':'−'}${Math.abs(v).toFixed(2)}조</span></div>`}).join('');
+
+$('cal').innerHTML=[['12/17 목','ECB·BoE 인상 예상, 엔비디아 수출통제 청문회'],['12/18 금 새벽','마이크론 실적 → HBM 신호'],['12/18 금','일본은행 금리 결정'],['12/21 월','앤트로픽 나스닥100 편입']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
+
+$('nw').innerHTML=[
+ ['정치','대법원장 탄핵 추진단 출범, 전국 법원 우려 성명'],
+ ['정치','한준호 행안부 장관 취임, 이해충돌 논란'],
+ ['외교','G20 마이애미: 미·중 정상회담서 AI 안전 의제'],
+ ['외교','러·우 최대 포로교환, 6일 연말 휴전'],
+ ['경제','미 근원 PPI +0.4%(예상 0.2%), 연준 내년 2회 인상 시사'],
+ ['경제','한은 "물가 2% 확신 때까지 대응"'],
+ ['경제','주택구입 퇴직연금 중도인출 3.9만 명, 역대 최대'],
+ ['사회','강원 영동 폭설 위에 습설, 붕괴 주의'],
+ ['산업','삼성 내년 폰 목표 2.3억 대(−2,600만), 전략회의 개막'],
+ ['산업','삼성 파운드리 점유율 5.4% vs TSMC 74%'],
+ ['산업','오라클 FCF −244억 달러, AI 데이터센터 자금 경색'],
+ ['IT','OpenAI GPT-6.3 Astra · 구글 Gemini 4 Live 출시'],
+ ['IT','정부 공공 AI 서비스, 개통 첫날 응답 장애'],
+ ['BCI','뉴럴링크 FDA 피벗 임상 승인: ALS 20명·3개월'],
+ ['BCI','Synchron 장치 재설계로 임상 중단'],
+ ['기계','NASA 오리온 \'킥 스테이지\' 추진, 2028 달 착륙 목표']
+].map(([c,t])=>`<div><span class="chip">${c}</span><p>${t}</p></div>`).join('');
+
+const cos=[
+ ['엔비디아','NVDA','$119.22',-3.56,['고점 대비 약 −51%, 52주 최저','중국 허용 칩 일부도 출하 중단 보도','젠슨 황 사임 11일 만에 복귀(11월)']],
+ ['테슬라','TSLA','$366.18',1.0,['EU 주행보조(옛 FSD) 승인 표결(12/15)','가결 요건: 15개국·인구 65%','11월 독일 판매 3배↑']],
+ ['MaxLinear','MXL','미확인',0,['3Q 매출 2.18억 달러(+72%)','4Q 가이던스 2.4~2.6억 달러','1.6T 광 DSP·PMIC로 AI DC 공략']],
+ ['앤트로픽','상장','시총 약 1.5조$',0,['12/15 보호예수 360억 달러 해제','12/21 나스닥100 편입','Nscale 450억$ 데이터센터 중단']],
+ ['OpenAI','비상장','—',0,['GPT-6.3 Astra 출시','첫 하드웨어 2027년으로 연기','2027 상반기 IPO 목표 보도']],
+ ['구글','GOOG','$258.92',-1.6,['Gemini 4 Live·통역 70개 언어','오라클 대형 계약 고객','Gemini 에이전트에 Claude 허용']],
+ ['NASA','—','—',0,['노스럽그러먼 킥 스테이지 개발','아르테미스 III 2027 · IV 2028']],
+ ['삼성전자','005930','171,700원',-2.17,['DX 16~18일·DS 23일 전략회의','HBM4E·테일러 가동률이 의제','CES 2027 휴머노이드 공개 예정']],
+ ['SK하이닉스','000660','1,155,000원',-3.02,['20조 자사주 매입 99.2% 완료','수급 완충 소멸 우려','12/16 개장 −4.24%']],
+ ['SK바이오사이언스','302440','미확인',0,['3Q 매출 +21%, 세전 흑자전환','영업손실 42% 축소']]
+];
+$('cos').innerHTML=cos.map(([n,t,p,c,l])=>`<div class="pn"><div class="px"><h3>${n} <span class="m" style="font-weight:400;font-size:13px">${t}</span></h3><span><b>${p}</b> <span class="${cl(c)}" style="font-weight:700">${c?sg(c):''}</span></span></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')
+ +`<div class="pn" style="grid-column:1/-1"><div class="px"><h3>홀리데이로보틱스 <span class="m" style="font-weight:400;font-size:13px">비상장 · 휴머노이드 '프라이데이'</span></h3><span class="m" style="font-size:13px">시리즈A 1,550억 원(국내 최대)</span></div>
+ <div class="tl" style="margin-top:12px"><div><b>2024</b>설립 · 송기영(수아랩 창업)</div><div><b>시드</b>175억 원</div><div><b>2026.7</b>양산 개시 · 시리즈A</div><div><b>2026</b>약 100대</div><div><b>2027</b>연 1,000대 목표</div></div>
+ <div class="st" style="margin-top:8px"><span>바퀴형</span><span>63자유도</span><span>촉각 센서 손</span><span>물류·제조 설비 조작</span><span>이번 주 신규 보도 없음</span></div></div>`;
+
+const bk=[
+ ['AI','서늘한 대화','정재승','AI 이후 인간의 자리를 묻는 대화집','뇌과학자 시선의 AI 공존론','미확인','22,000원',4.4,5,'리디 8명'],
+ ['AI','공부의 종말','로랑 알렉상드르·올리비에 바보','AI 시대, 교육·학위의 존재 근거가 무너진다','연구자가 지켜야 할 역량 점검','328쪽','22,000원',0,0,'알라딘 자기계발 주간 1위'],
+ ['경제','돈의 역류: 2027년 경제전망','김광석','AI가 만드는 자본 흐름의 역전, 20대 트렌드','지금 바뀌는 흐름만 다룸','320쪽','20,000원',9.8,10,'예스24 31명'],
+ ['과학 연구','새로운 실용주의 실재론','장하석','과학을 \'실천\'으로 보는 실재론의 재구성','실험·측정 방법론 성찰','미확인','29,000원',0,0,'평점 미확인'],
+ ['과학 연구','The Dark Frontier','Jeffrey Marlow','심해 과학·채굴·공해 거버넌스를 연구자 눈으로','과학+정책을 함께 다룬 연구자 저서','448쪽','$32(미번역)',0,0,'스미스소니언 올해의 과학책'],
+ ['철학·심리','바른 마음','조너선 하이트','도덕은 직관에서, 인간은 집단으로 뭉치게 설계됐다','진영 갈등을 읽는 사회심리 틀','미확인','26,100원',0,0,'세계적 스테디셀러']
+];
+$('bk').innerHTML=bk.map(b=>`<div class="pn"><span class="chip" style="align-self:start">${b[0]}</span><h3>${b[1]}</h3><span class="m" style="font-size:13px">${b[2]}</span><p>${b[3]}</p><p class="why">추천: ${b[4]}</p><div class="st"><span>${b[5]}</span><span>${b[6]}</span><span>${b[9]}</span></div>${b[8]?`<div style="font-size:12.5px" class="m">평점 ${b[7]}/${b[8]}</div><div class="bar"><i style="width:${b[7]/b[8]*100}%"></i></div>`:''}</div>`).join('');
+
+$('trend').innerHTML=[['휴머노이드','장비 무관 시연 통합 학습 + VLA·전신제어 일체화'],['BCI·뇌파','침습형은 가정 장기 사용, EEG는 범용 비전 백본'],['자율주행','월드-액션 모델로 수렴, 안전 실드'],['기계공학','시스템 단위 에너지 효율 설계']].map(([a,b])=>`<div class="pn"><span class="chip">${a}</span><p style="margin:6px 0 0;font-size:14px">${b}</p></div>`).join('');
+
+const pp=[
+ ['휴머노이드','Σ-0: Humanoid Dexterous Whole-Body Manipulation from Any Demonstration','https://arxiv.org/abs/2612.18396','83.3%','성공률 53.3%→83.3%','이종 장비·인간 시연을 \'달성 자세\'로 통합 학습','13쪽','Sheng Yin … Siheng Chen 외 12명','미표기','아님','신규·집계 전'],
+ ['휴머노이드','HumiAct: Rethinking Whole-Body Navigation for Humanoids','https://arxiv.org/abs/2611.37799','1 시스템','이동+조작 통합','플래너+VLA+전신제어기 결합, 실로봇 검증','미표기','Haihong Hao … Zhihui Li 외 9명','미표기','아님','신규·집계 전'],
+ ['BCI·뇌파','Quantifying Neurophysiological Interpretations of EEG-BCI Decoders','https://arxiv.org/abs/2612.12559','3 과제','SSVEP·P300·MI','귀속 지도만으론 디코더 검증 불충분','미표기','Param Rajpura, Yogesh K. Meena','미표기','아님','신규·집계 전'],
+ ['BCI·뇌파','Strong EEG Decoding without EEG-Specific Pretraining','https://arxiv.org/abs/2612.03068','8/12','벤치마크 우위','EEG→2D 재배열로 비전 백본 그대로 사용','미표기','Zi Liang … Nan Lin 외 9명','미표기','아님','신규·집계 전'],
+ ['BCI·임상','Long-term independent use of an intracortical BCI for speech and cursor control','https://pmc.ncbi.nlm.nih.gov/articles/PMC13375540/','56 wpm','정확도 99%+ · 3,800시간','ALS 환자, 2년간 집에서 독립 사용','7쪽 · Nature Medicine','N. Card, S. Stavisky, D. Brandman','UC Davis, 브라운대, MGH 등','아님','확인 중'],
+ ['자율주행','CS-WAM: Conformal Safety-Shielded World-Action Models','https://arxiv.org/abs/2612.07204','1.59ms','충돌 0 (OOD)','등각 예측 불확실성 + 종방향 안전 실드','미표기','Jianxun Cui, Ping Wu, Tianhao Yang','미표기','아님','신규·집계 전'],
+ ['자율주행','DriveRSI: Recursive Self-Improvement of World Action Models','https://arxiv.org/abs/2612.22613','92.1','NAVSIM PDMS','상상한 미래로 스스로 개선, 4개 벤치 최고','미확인','미확인','미확인','아님','신규·집계 전'],
+ ['기계공학','A quadruped robot designed to complete a marathon on a single charge','https://www.eurekalert.org/news-releases/1145279','4:19:52','42.195km 단일 충전','기계·전기·구동·제어 통합 효율 설계','Nature','이충인·염동훈·박정수, 황보제민','KAIST 기계공학과','아님','확인 중']
+];
+$('pp').innerHTML=pp.map(p=>`<div class="pn"><span class="chip" style="align-self:start">${p[0]}</span><h3><a href="${p[2]}">${p[1]}</a></h3><div><span class="big">${p[3]}</span> <span class="m" style="font-size:13px">${p[4]}</span></div><p>${p[5]}</p><dl class="dl"><dt>분량</dt><dd>${p[6]}</dd><dt>연구자</dt><dd>${p[7]}</dd><dt>기관</dt><dd>${p[8]}</dd><dt>학위논문</dt><dd>${p[9]}</dd><dt>인용</dt><dd>${p[10]}</dd></dl></div>`).join('');
+
+const mv=$('v-main'),pv=$('v-papers'),links=[...document.querySelectorAll('nav a')];
+function route(){const h=location.hash.slice(1);const isP=h==='papers';mv.hidden=isP;pv.hidden=!isP;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h||'mkt')));if(isP)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
