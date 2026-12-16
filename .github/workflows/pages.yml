@@ -1,7 +1,7 @@
 name: Deploy briefing
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
     paths: ["src/**", "icons/**", "manifest.webmanifest", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
 permissions:
