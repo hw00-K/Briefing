@@ -89,7 +89,7 @@ footer{font-size:12.5px;color:var(--mute)}
 
 <header class="band" style="padding-bottom:12px"><div class="wrap top">
  <h1>모닝 브리핑</h1>
- <div class="d">2026.12.19 토 · 제4호 · 매일 07시 갱신</div>
+ <div class="d">2026.12.20 일 · 제5호 · 매일 07시 갱신</div>
 </div></header>
 
 <nav><div class="scroll">
@@ -101,28 +101,28 @@ footer{font-size:12.5px;color:var(--mute)}
 
 <section class="band" id="mkt"><div class="wrap">
  <div class="g k4" id="kpi"></div>
- <p class="hd">마이크론 가이던스 실망 → <i>코스피 보합, 미국은 사이버·테슬라로 순환매</i> · 미국장 종가는 발행 시점 미게시로 장중(12:40 ET) 수치</p>
+ <p class="hd">미국 3일 랠리로 <i>S&amp;P 주간 +3.3%, 나스닥 +5.5%</i> · 마이크론 −6% 속 앤트로픽 +13% · 국내는 금요일(12/18) 종가 유지</p>
  <div class="g c2" style="margin-top:14px">
-  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/18 장중 · 한 12/18 종가(업종 포함)</span></div><div id="bars"></div></div>
+  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/18 종가 · 한 12/18 종가(주말 휴장)</span></div><div id="bars"></div></div>
   <div class="g" style="align-content:start">
    <div class="pn"><h3>국내 업종 온도</h3><div class="lg"><span>12/18 종가 기준 · 정유=석유가스 업종 · 바이오 수치 미확인</span></div><div class="heat" id="heat" style="margin-top:8px"></div></div>
    <div class="pn flow"><h3>코스피 수급 (12/18)</h3><div id="flow" style="margin-top:6px"></div><div class="lg"><span>외국인 11거래일 연속 순매도(누적 12.2조), 기관 방어</span></div></div>
    <div class="pn"><h3>이번 주 변수</h3><div class="cal" id="cal" style="margin-top:8px"></div></div>
   </div>
  </div>
- <p class="src">출처: 뉴데일리 증시 마감 · Benzinga 장중 시황 · 미국 종가·엔비디아·MXL·바이오 업종 미확인</p>
+ <p class="src">출처: <a href="https://mlq.ai/news/nasdaq-gains-19-for-a-55-week-as-anthropic-jumps-13-before-index-entry/">MLQ</a> · <a href="https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026">StockTitan</a> · 뉴데일리 · 테슬라·MXL 종가·바이오 업종 미확인</p>
 </div></section>
 
 <section class="band" id="news" style="background:#0c0d0f"><div class="wrap">
  <h2>뉴스 한 줄</h2>
  <div class="nw" id="nw"></div>
- <p class="src">출처: 뉴데일리 · Benzinga · 주요 증시 보도 종합 · BCI·기계는 신규 보도 없어 지난 호 유지</p>
+ <p class="src">출처: <a href="https://kiosknews.app/article/931f094f7e040a82">19일 조간 톱뉴스</a> · <a href="https://www.newspim.com/news/view/20261218001087">뉴스핌 금융일정</a> · <a href="https://mlq.ai/news/nasdaq-gains-19-for-a-55-week-as-anthropic-jumps-13-before-index-entry/">MLQ</a> · BCI·기계는 지난 호 유지</p>
 </div></section>
 
 <section class="band" id="co"><div class="wrap">
  <h2>기업</h2>
  <div class="co" id="cos"></div>
- <p class="src">출처: Benzinga · 뉴데일리 · 홀리데이로보틱스 신규 보도 없음</p>
+ <p class="src">출처: <a href="https://mlq.ai/news/nasdaq-gains-19-for-a-55-week-as-anthropic-jumps-13-before-index-entry/">MLQ</a> · <a href="https://www.stocktitan.net/articles/stock-market-today-live-december-18-2026">StockTitan</a> · 홀리데이로보틱스 신규 보도 없음</p>
 </div></section>
 
 <section class="band" id="books" style="background:#0c0d0f"><div class="wrap">
@@ -152,10 +152,10 @@ const $=id=>document.getElementById(id);
 const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
 const cl=v=>v>0?'up':v<0?'dn':'m';
 
-$('kpi').innerHTML=[['S&amp;P 500 장중','7,309',1.6],['나스닥100 장중','27,762',1.3],['코스피','5,150.48',-0.06],['코스닥','746.92',0.47],['원/달러','1,338.1',-0.50],['마이크론 장중','$791.78',-7.9]].map(([n,v,c])=>`<div class="pn kpi"><span>${n}</span><b>${v}</b><em class="${cl(n==='원/달러'?-c:c)}">${n==='원/달러'?'−6.7원':sg(c)}</em></div>`).join('');
+$('kpi').innerHTML=[['S&amp;P 500','7,301.33',1.46],['나스닥','24,888.18',1.92],['코스피','5,150.48',-0.06],['코스닥','746.92',0.47],['원/달러','1,338.1',-0.50],['앤트로픽','$155.07',12.78]].map(([n,v,c])=>`<div class="pn kpi"><span>${n}</span><b>${v}</b><em class="${cl(n==='원/달러'?-c:c)}">${n==='원/달러'?'−6.7원':sg(c)}</em></div>`).join('');
 
-const bars=[['미국 (12/18 장중 12:40 ET)',[['크라우드스트라이크',6.6],['지스케일러',6.6],['팔로알토',5.4],['테슬라',4.2],['S&P 500',1.6],['마이크론',-7.9]]],['한국 (12/18 종가)',[['소프트웨어',5.71],['조선',2.88],['SK하이닉스',0.08],['삼성전자',-0.50],['반도체',-0.31],['석유가스',-2.55]]]];
-$('bars').innerHTML=bars.map(([g,r])=>`<div class="sub">${g}</div>`+r.map(([n,v])=>{const w=Math.min(Math.abs(v)/8*50,50),p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${sg(v)}</span></div>`}).join('')).join('');
+const bars=[['미국 (12/18 종가)',[['앤트로픽',12.78],['크라우드스트라이크',5.8],['엔비디아',2.5],['나스닥',1.92],['S&P 500',1.46],['마이크론',-6.22]]],['한국 (12/18 종가)',[['소프트웨어',5.71],['조선',2.88],['SK하이닉스',0.08],['삼성전자',-0.50],['반도체',-0.31],['석유가스',-2.55]]]];
+$('bars').innerHTML=bars.map(([g,r])=>`<div class="sub">${g}</div>`+r.map(([n,v])=>{const w=Math.min(Math.abs(v)/13*50,50),p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${sg(v)}</span></div>`}).join('')).join('');
 
 const heat=[['소프트웨어',5.71,'업종 1위'],['조선',2.88,'MASGA·LNG 수주'],['코스닥',0.47,'바이오 강세'],['반도체',-0.31,'마이크론 가이던스'],['정유',-2.55,'석유가스 업종'],['바이오',null,'모더나 효과·수치 미확인']];
 $('heat').innerHTML=heat.map(([n,v,s])=>{if(v===null)return `<div style="background:var(--p2)"><span>${n}</span><b class="m">—</b><span>${s}</span></div>`;const a=Math.min(Math.abs(v)/8,1)*.75+.15,c=v>=0?`rgba(255,90,95,${a})`:`rgba(77,155,255,${a})`;return `<div style="background:${c}"><span>${n}</span><b>${sg(v)}</b><span>${s}</span></div>`}).join('');
@@ -163,29 +163,29 @@ $('heat').innerHTML=heat.map(([n,v,s])=>{if(v===null)return `<div style="backgro
 const fl=[['기관',0.42],['개인',-0.20],['외국인',-0.30]];
 $('flow').innerHTML=fl.map(([n,v])=>{const w=Math.abs(v)/0.5*50,p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${v>0?'+':'−'}${Math.abs(v).toFixed(2)}조</span></div>`}).join('');
 
-$('cal').innerHTML=[['12/21 월','앤트로픽 나스닥100 편입, 중국 LPR'],['12/22 화','한은 11월 PPI'],['12/23 수','미 3Q GDP 확정·11월 PCE'],['12/25 금','성탄절 휴장(한·미)']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
+$('cal').innerHTML=[['12/21 월','앤트로픽 나스닥100 편입 · 중국 LPR'],['12/22 화','한은 11월 PPI · 국무회의'],['12/23 수','한은 금융안정보고서 · 미 3Q GDP·PCE'],['12/24 목','한은 12월 소비자심리'],['12/25 금','성탄절 휴장(한·미)']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
 
 $('nw').innerHTML=[
- ['경제','외국인 11거래일 연속 순매도, 누적 약 12.2조'],
- ['경제','원/달러 1,338.1원, 6.7원 하락'],
- ['경제','일본은행 금리 인상 경계감'],
- ['경제','호르무즈서 유조선 피격, 유가 상승'],
- ['산업','마이크론 2Q 가이던스 실망, NAND 역풍'],
- ['산업','조선주 강세, MASGA·LNG선 수주 기대'],
- ['산업','모더나 암백신 결과에 바이오 동반 강세'],
- ['IT','미 사이버보안주 급등, 크라우드 +6.6%'],
- ['IT','국내 소프트웨어 업종 +5.7%'],
- ['IT','앤트로픽, 21일 나스닥100 편입'],
+ ['정치','대법원장 탄핵 반대 시위, 대학가로 확산'],
+ ['정치','탄핵·인사 강행에 여론 경고 분석'],
+ ['경제','美 증시 3일 랠리, S&P 주간 +3.3%'],
+ ['경제','미시간대 소비심리 56.4로 반등'],
+ ['경제','경제학자 76% "내년 추경 불필요"'],
+ ['사회','반도체 벨트 소비, 서울의 2배 속도 회복'],
+ ['산업','마이크론 −6.2%, 2Q 680억$ 기대 미달'],
+ ['산업','"GPU 제국에 겨울" AI칩 경고'],
+ ['IT','앤트로픽 +12.8%, 21일 나스닥100 편입'],
+ ['IT','양자주 급등: 리게티 +17%, 아이온큐 +11%'],
  ['BCI','뉴럴링크 피벗 임상 준비(지속)'],
  ['기계','NASA 오리온 킥 스테이지 개발(지속)']
 ].map(([c,t])=>`<div><span class="chip">${c}</span><p>${t}</p></div>`).join('');
 
 const cos=[
- ['엔비디아','NVDA','미확인',0,['전일 +12% 급등 후 숨 고르기','대중 칩 수출 확대 기대 유지']],
- ['테슬라','TSLA','장중 +4.2%',0,['3거래일 랠리 동참']],
+ ['엔비디아','NVDA','$141.22',2.5,['오전 약세 딛고 반등 마감','주간 기준 대중 칩 수출 기대가 견인']],
+ ['테슬라','TSLA','종가 미확인',0,['금요일 장중 +4% 안팎 랠리 동참']],
  ['MaxLinear','MXL','미확인',0,['메모리주 차익 실현 속 신규 보도 없음']],
- ['마이크론','MU','$791.78',-7.9,['2Q 가이던스에 시장 실망','CEO "NAND 역풍" 언급','메모리에서 타 업종으로 순환매']],
- ['앤트로픽','ANT','미확인',0,['12/21 나스닥100 편입']],
+ ['마이크론','MU','$806.37',-6.22,['2Q 가이던스 680억$, 기대치 700억$+ 미달','CEO "NAND 역풍" 언급','샌디스크 −4.4% 동반 약세']],
+ ['앤트로픽','ANT','$155.07',12.78,['나스닥100 편입 직전 급등','21일(월)부터 지수 반영']],
  ['OpenAI','비상장','—',0,['신규 보도 미확인']],
  ['구글','GOOG','미확인',0,['Gemini 에이전트 출시 후속']],
  ['NASA','—','—',0,['아르테미스 III 2027 · IV 2028']],
