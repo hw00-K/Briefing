@@ -145,7 +145,7 @@ footer{padding-bottom:80px}
 <section class="band" id="books" style="background:#0c0d0f"><div class="wrap">
  <h2>책</h2>
  <div class="bk" id="bk"></div>
- <p class="src">쪽수·가격은 서점 표기. '미확인'은 다음 호에서 보강.</p>
+ <p class="src">쪽수·가격·평점은 알라딘·리디·교보 표기. 평점이 없는 책은 서점 리뷰가 아직 없음.</p>
 </div></section>
 
 </div>
@@ -229,7 +229,7 @@ $('bk').innerHTML=bk.map(b=>`<div class="pn"><span class="chip" style="align-sel
 $('trend').innerHTML=[['휴머노이드','장비 무관 시연 통합 학습 + VLA·전신제어 일체화'],['BCI·뇌파','침습형은 가정 장기 사용, EEG는 범용 비전 백본'],['자율주행','월드-액션 모델로 수렴, 안전 실드'],['기계공학','시스템 단위 에너지 효율 설계']].map(([a,b])=>`<div class="pn"><span class="chip">${a}</span><p style="margin:6px 0 0;font-size:14px">${b}</p></div>`).join('');
 
 const pp=[
- ['휴머노이드','Σ-0: Humanoid Dexterous Whole-Body Manipulation from Any Demonstration','https://arxiv.org/abs/2612.18396','83.3%','성공률 53.3%→83.3%','이종 장비·인간 시연을 \'달성 자세\'로 통합 학습','13쪽','Sheng Yin … Siheng Chen 외 12명','미표기','아님','신규·집계 전'],
+ ['휴머노이드','Σ-0: Humanoid Dexterous Whole-Body Manipulation from Any Demonstration','https://arxiv.org/abs/2612.18396','83.3%','성공률 53.3%→83.3%','이종 장비·인간 시연을 \'달성 자세\'로 통합 학습','13쪽','Sheng Yin … Siheng Chen 외 12명','상하이교통대·베이항대·미시간대 등','아님','신규·집계 전'],
  ['휴머노이드','HumiAct: Rethinking Whole-Body Navigation for Humanoids','https://arxiv.org/abs/2611.37799','1 시스템','이동+조작 통합','플래너+VLA+전신제어기 결합, 실로봇 검증','18쪽 이상(부록 포함)','Haihong Hao … Zhihui Li 외 9명','중국과기대·Honor·베이항대·베이징과기대','아님','신규·집계 전'],
  ['BCI·뇌파','Quantifying Neurophysiological Interpretations of EEG-BCI Decoders','https://arxiv.org/abs/2612.12559','3 과제','SSVEP·P300·MI','귀속 지도만으론 디코더 검증 불충분','미확인','Param Rajpura, Yogesh K. Meena','IIT 간디나가르 HAIx 랩','아님','신규·집계 전'],
  ['BCI·뇌파','Strong EEG Decoding without EEG-Specific Pretraining','https://arxiv.org/abs/2612.03068','8/12','벤치마크 우위','EEG→2D 재배열로 비전 백본 그대로 사용','미확인','Zi Liang … Nan Lin 외 9명','칭화대·NetEase·선전대·베이징협화의원','아님','신규·집계 전'],
