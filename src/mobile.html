@@ -106,7 +106,7 @@ footer{padding-bottom:80px}
 
 <header class="band" style="padding-bottom:12px"><div class="wrap top">
  <h1>모닝 브리핑</h1>
- <div class="d">2026.12.25 금 · 제10호 · 매일 07시 갱신</div>
+ <div class="d">2026.12.26 토 · 제11호 · 매일 07시 갱신</div>
 </div></header>
 
 <nav><div class="scroll">
@@ -118,9 +118,9 @@ footer{padding-bottom:80px}
 
 <section class="band" id="mkt"><div class="wrap">
  <div class="g k4" id="kpi"></div>
- <p class="hd">美·中 무역휴전 7월까지 연장 → <i>S&amp;P 7,431 한 달여 만에 최고</i> · 코스피 5,246 · 트럼프 칩법 서명 예고 · 오늘 한·미 휴장</p>
+ <p class="hd">트럼프 <i>칩 수출통제법 서명 확정</i> · 中 "단호한 맞대응" 경고 · 성탄절 휴장으로 시세는 12/24 종가 유지</p>
  <div class="g c2" style="margin-top:14px">
-  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/24 종가(조기 폐장) · 한 12/24 종가</span></div><div id="bars"></div></div>
+  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미·한 12/24 종가(12/25 휴장)</span></div><div id="bars"></div></div>
   <div class="g" style="align-content:start">
    <div class="pn"><h3>국내 업종 온도</h3><div class="lg"><span>12/24 종가 · 대표 종목 기준</span></div><div class="heat" id="heat" style="margin-top:8px"></div></div>
    <div class="pn flow"><h3>코스피 수급 (12/24)</h3><div id="flow" style="margin-top:6px"></div><div class="lg"><span>기관 1.5조 매수 · 외국인 다시 순매도 전환</span></div></div>
@@ -133,7 +133,7 @@ footer{padding-bottom:80px}
 <section class="band" id="news" style="background:#0c0d0f"><div class="wrap">
  <h2>뉴스 한 줄</h2>
  <div class="nw" id="nw"></div>
- <p class="src">출처: <a href="https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026">StockTitan</a> · <a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1458073">연합뉴스 기촉법</a> · <a href="https://news.bizwatch.co.kr/article/market/2026/12/24/0032">비즈워치</a></p>
+ <p class="src">출처: <a href="https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill">Al Jazeera</a> · <a href="https://fnnews.com/news/202612251015546468">파이낸셜뉴스</a> · <a href="https://supple.kr/news/cmy2dhs8wv5pnz2y9cj1jj18i">서플</a> · <a href="https://www.khan.co.kr/article/202612251015001/">경향신문</a> · <a href="https://www.seoul.co.kr/news/politics/2026/12/25/20261225500055">서울신문</a> · <a href="https://www.newspim.com/news/view/20261225000021">뉴스핌</a></p>
 </div></section>
 
 <section class="band" id="co"><div class="wrap">
@@ -180,19 +180,19 @@ $('heat').innerHTML=heat.map(([n,v,s])=>{if(v===null)return `<div style="backgro
 const fl=[['기관',1.54],['외국인',-0.41],['개인',-1.18]];
 $('flow').innerHTML=fl.map(([n,v])=>{const w=Math.abs(v)/1.6*50,p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${v>0?'+':'−'}${Math.abs(v)<0.01?(Math.abs(v)*10000).toFixed(0)+'억':Math.abs(v).toFixed(2)+'조'}</span></div>`}).join('');
 
-$('cal').innerHTML=[['12/25 금','성탄절 휴장(한·미)'],['12/28 월','연말 마지막 주 거래 재개'],['12/30 수','국내 증시 폐장(연말)'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','CES 2027 · 美 1월 FOMC']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
+$('cal').innerHTML=[['12/28 월','한·미 증시 거래 재개'],['12/28~','트럼프 칩 수출통제법 서명 예정'],['12/30 수','국내 증시 연말 폐장'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','CES 2027 · 美 1월 FOMC']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
 
 $('nw').innerHTML=[
- ['정치','기촉법 4년 연장안 본회의 통과(국힘 불참)'],
- ['정치','트럼프 "칩 수출통제법 곧 서명"'],
- ['정치','中, 희토류 수출 제한 등 맞대응 경고'],
- ['경제','美·中 무역휴전 2027년 7월 10일까지 연장'],
- ['경제','S&P 7,431, 11월 13일 이후 최고 종가'],
- ['경제','코스피 +0.4% 5,246, 기관 1.5조 매수'],
- ['경제','원/달러 1,335.4원, 3.5원 하락'],
- ['산업','현대차 +3.2%, 오토에버 +9.2% CES 기대'],
- ['산업','희토류주 장 막판 반등'],
- ['IT','앤트로픽 +2.7%, 이틀 연속 상승'],
+ ['정치','트럼프 "칩 수출통제법 거부권 안 쓰고 서명"'],
+ ['정치','中 "무역 무기화" 비판, 단호한 맞대응 경고'],
+ ['정치','이 대통령 성탄 메시지 "더 치열하게 국정"'],
+ ['정치','여야 성탄 메시지, 탄핵 정국 대치 지속'],
+ ['경제','美·中 "관세는 끄고 칩은 조인다" 분석'],
+ ['경제','칩 규제 강화 예상에 위안화 약세'],
+ ['경제','한·미 증시 성탄절 휴장, 시세는 24일 종가'],
+ ['산업','법안: 블랙웰급 칩 대중 수출 18개월 이상 금지'],
+ ['IT','수출 칩 최종 사용처 추적 의무화'],
+ ['사회','성탄절 전국 미사·예배, 한반도 평화 기원'],
  ['기계','현대차그룹 로봇·자율주행 CES 공개 앞둬'],
  ['BCI','뉴럴링크 ALS 등록 임상 준비(지속)']
 ].map(([c,t])=>`<div><span class="chip">${c}</span><p>${t}</p></div>`).join('');
