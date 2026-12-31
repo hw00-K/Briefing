@@ -106,7 +106,7 @@ footer{padding-bottom:80px}
 
 <header class="band" style="padding-bottom:12px"><div class="wrap top">
  <h1>모닝 브리핑</h1>
- <div class="d">2026.12.31 목 · 제16호 · 매일 07시 갱신</div>
+ <div class="d">2027.01.01 금 · 제17호 · 매일 07시 갱신</div>
 </div></header>
 
 <nav><div class="scroll">
@@ -118,28 +118,28 @@ footer{padding-bottom:80px}
 
 <section class="band" id="mkt"><div class="wrap">
  <div class="g k4" id="kpi"></div>
- <p class="hd">코스피 올해 +22.9%로 폐장(5,177.80) → <i>FOMC 의사록 "2027년 추가 인상"</i> · 美 3대 지수 −0.8~1.0%</p>
+ <p class="hd">새해 첫날 칩 수출통제법 발효 → <i>美 증시 4일 연속 하락으로 마감</i> · 이란 공습 재개 검토에 유가 급등</p>
  <div class="g c2" style="margin-top:14px">
-  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미·한 12/30 종가</span></div><div id="bars"></div></div>
+  <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/31 · 한 12/30 종가(12/31 휴장)</span></div><div id="bars"></div></div>
   <div class="g" style="align-content:start">
    <div class="pn"><h3>국내 업종 온도</h3><div class="lg"><span>12/30 종가 · 대표 종목 기준</span></div><div class="heat" id="heat" style="margin-top:8px"></div></div>
    <div class="pn flow"><h3>코스피 수급 (12/30)</h3><div id="flow" style="margin-top:6px"></div><div class="lg"><span>폐장일 개인 1.14조 순매수 · 기관·외국인 매도</span></div></div>
    <div class="pn"><h3>이번 주 변수</h3><div class="cal" id="cal" style="margin-top:8px"></div></div>
   </div>
  </div>
- <p class="src">출처: 야후 파이낸스·네이버 시세(종가) · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=285012">비즈니스코리아 마감시황(수급·환율)</a> · <a href="https://www.mt.co.kr/stock/2026/12/30/2026123015462616538">머니투데이</a></p>
+ <p class="src">출처: 야후 파이낸스·네이버 시세(종가) · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=285012">비즈니스코리아 마감시황(12/30 수급·환율)</a> · <a href="https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026">Benzinga</a></p>
 </div></section>
 
 <section class="band" id="news" style="background:#0c0d0f"><div class="wrap">
  <h2>뉴스 한 줄</h2>
  <div class="nw" id="nw"></div>
- <p class="src">출처: <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html">Yahoo Finance</a> · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=285012">비즈니스코리아</a> · <a href="https://www.sentv.co.kr/article/view/sentv202612300141">서울경제TV</a></p>
+ <p class="src">출처: <a href="https://biz.heraldcorp.com/article/10981556">헤럴드경제</a> · <a href="https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026">Benzinga</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html">Yahoo Finance(NYT 인용)</a></p>
 </div></section>
 
 <section class="band" id="co"><div class="wrap">
  <h2>기업</h2>
  <div class="co" id="cos"></div>
- <p class="src">출처: 야후 파이낸스 시세 · <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html">Yahoo Finance(NYT·디인포메이션 인용)</a> · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=285012">비즈니스코리아</a> · <a href="https://www.thestandard.com.hk/finance/article/351893/OpenAI-faces-harsher-demands-from-lenders-FT-reports">The Standard(FT 인용)</a></p>
+ <p class="src">출처: 야후 파이낸스 시세 · <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html">Yahoo Finance</a> · <a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=285012">비즈니스코리아</a> · <a href="https://www.thestandard.com.hk/finance/article/351893/OpenAI-faces-harsher-demands-from-lenders-FT-reports">The Standard(FT 인용)</a></p>
 </div></section>
 
 <section class="band" id="books" style="background:#0c0d0f"><div class="wrap">
@@ -169,9 +169,9 @@ const $=id=>document.getElementById(id);
 const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';
 const cl=v=>v>0?'up':v<0?'dn':'m';
 
-$('kpi').innerHTML=[['S&amp;P 500','7,331.44',-0.84],['나스닥','24,729.82',-0.83],['코스피','5,177.80',-1.16],['코스닥','779.11',2.27],['원/달러','1,333.0',0.20],['삼성바이오','1,591,000',8.45]].map(([n,v,c])=>`<div class="pn kpi"><span>${n}</span><b>${v}</b><em class="${cl(n==='원/달러'?-c:c)}">${n==='원/달러'?'+2.7원':sg(c)}</em></div>`).join('');
+$('kpi').innerHTML=[['S&amp;P 500','7,265.61',-0.90],['나스닥','24,493.17',-0.96],['코스피','5,177.80',-1.16],['코스닥','779.11',2.27],['원/달러','1,333.0',0.20],['삼성바이오','1,591,000',8.45]].map(([n,v,c])=>`<div class="pn kpi"><span>${n}</span><b>${v}</b><em class="${cl(n==='원/달러'?-c:c)}">${n==='원/달러'?'+2.7원':sg(c)}</em></div>`).join('');
 
-const bars=[['미국 (12/30 종가)',[['모더나',3.54],['앤트로픽',2.02],['테슬라',0.86],['알파벳',-1.23],['마이크론',-1.98],['엔비디아',-2.46]]],['한국 (12/30 종가·연말 폐장)',[['삼성바이오',8.45],['SK바이오사이언스',5.46],['SK이노베이션',2.78],['현대차',-0.16],['삼성전자',-2.76],['한화에어로',-3.22]]]];
+const bars=[['미국 (12/31 종가·연말)',[['테슬라',0.63],['알파벳',-0.28],['엔비디아',-1.33],['마이크로소프트',-1.05],['마이크론',-2.61],['앤트로픽',-5.65]]],['한국 (12/30 종가·연말 폐장)',[['삼성바이오',8.45],['SK바이오사이언스',5.46],['SK이노베이션',2.78],['현대차',-0.16],['삼성전자',-2.76],['한화에어로',-3.22]]]];
 $('bars').innerHTML=bars.map(([g,r])=>`<div class="sub">${g}</div>`+r.map(([n,v])=>{const w=Math.min(Math.abs(v)/9*50,50),p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${sg(v)}</span></div>`}).join('')).join('');
 
 const heat=[['바이오',6.96,'삼바·SK바사 평균'],['정유',0.47,'GS·S-Oil·SK이노 평균'],['조선',0.07,'대형 4사 평균'],['자동차',-0.16,'현대차'],['반도체',-2.81,'삼전·하닉 평균'],['방산',-3.22,'한화에어로']];
@@ -180,32 +180,32 @@ $('heat').innerHTML=heat.map(([n,v,s])=>{if(v===null)return `<div style="backgro
 const fl=[['개인',1.14],['외국인',-0.25],['기관',-0.92]];
 $('flow').innerHTML=fl.map(([n,v])=>{const w=Math.abs(v)/1.2*50,p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${v>0?'+':'−'}${Math.abs(v)<0.01?(Math.abs(v)*10000).toFixed(0)+'억':Math.abs(v).toFixed(2)+'조'}</span></div>`}).join('');
 
-$('cal').innerHTML=[['12/31 목','국내 휴장 · 美 실업수당 청구'],['1/1 금','칩 수출통제법 서명 없이 발효 · 한·미 휴장'],['1/4 월','국내 증시 새해 개장'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','CES 2027']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
+$('cal').innerHTML=[['1/1 금','칩 수출통제법 발효 · 美 정제구리 관세 15% · 한·미 휴장'],['1/4 월','한·미 새해 첫 거래'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','CES 2027'],['2028','구리 관세 30%로 인상']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
 
 $('nw').innerHTML=[
- ['정치','칩 수출통제법 내일(1/1) 서명 없이 발효'],
- ['정치','美, 쿠바 타격 후속 동향 주시'],
- ['경제','FOMC 의사록 "거의 모두 추가 인상 적절"'],
- ['경제','점도표: 2027년 2~3회 인상'],
- ['경제','코스피 올해 +22.9%로 폐장 · 코스닥 −15.8%'],
- ['경제','원/달러 1,333.0원(+2.7원)으로 마감'],
- ['사회','스냅, 아동 안전 소송 최대 5억 달러 합의'],
- ['산업','트렌드포스 "내년 초 D램 가격 상승 둔화"'],
- ['산업','SK하이닉스, ASML 노광장비 약 70억 달러 구매'],
- ['IT','앤트로픽, 그록 학습에 쓴 스페이스X 접근 차단(NYT)'],
- ['IT','오라클 157억 달러 칩 조달, 브로드컴이 공급(디인포메이션)'],
+ ['정치','美 대중 칩 수출통제법 오늘(1/1) 발효'],
+ ['정치','NYT "트럼프, 이란 대규모 공습 재개 검토"'],
+ ['정치','中 반격 카드: 희토류·AI 부품·美 농산물 구매 축소 거론'],
+ ['경제','美 증시 4거래일 연속 하락으로 2026년 마감'],
+ ['경제','이란 공습 재개 보도에 국제유가 급등'],
+ ['경제','美 신규 실업수당 18.8만 건(예상 19만)'],
+ ['사회','美, 중국산 자동차 금지 조치 발표'],
+ ['산업','美 정제구리 수입에 15% 관세, 구리 선물 +9.9%'],
+ ['산업','칩법: AI 칩 위치 추적·원격 접속 차단 의무화'],
+ ['IT','앤트로픽 −5.65%, CEO "1월 보안 연구 인력 확대"'],
+ ['IT','日·네덜란드에 장비 통제 美 수준 요구(매치법)'],
  ['기계','현대차그룹 로봇·자율주행 CES 공개 앞둬'],
  ['BCI','뉴럴링크 ALS 등록 임상 준비(지속)']
 ].map(([c,t])=>`<div><span class="chip">${c}</span><p>${t}</p></div>`).join('');
 
 const cos=[
- ['엔비디아','NVDA','$136.67',-2.46,['사흘 연속 하락','1/1 칩법 발효 앞둬']],
- ['테슬라','TSLA','$387.54',0.86,['약세장 속 소폭 반등']],
- ['MaxLinear','MXL','$44.65',-1.00,['나흘 연속 약세']],
- ['마이크론','MU','$698.22',-1.98,['D램 가격 둔화 전망에 약세']],
- ['앤트로픽','ANT','$153.37',2.02,['사흘 만에 반등','스페이스X의 모델 접근 차단(NYT)']],
+ ['엔비디아','NVDA','$134.85',-1.33,['나흘 연속 하락','오늘 칩법 발효']],
+ ['테슬라','TSLA','$389.99',0.63,['이틀 연속 소폭 상승']],
+ ['MaxLinear','MXL','$42.98',-3.74,['닷새 연속 약세']],
+ ['마이크론','MU','$680.03',-2.61,['D램 둔화 우려 이어져']],
+ ['앤트로픽','ANT','$144.70',-5.65,['CEO "보안 연구 우선, 개발 늦어져도"','1/5 보호예수 추가 해제 예정']],
  ['OpenAI','비상장','—',0,['FT: 대출기관이 조건 강화(만기 단축)','신용도 우려 확산']],
- ['구글','GOOGL','$282.05',-1.23,['사이버 침해 공개 뒤 약세 이틀째']],
+ ['구글','GOOGL','$281.25',-0.28,['약세 사흘째, 낙폭은 축소']],
  ['NASA','—','—',0,['아르테미스 III 2027 · IV 2028']],
  ['삼성전자','005930','176,100원',-2.76,['메모리 피크아웃 우려']],
  ['SK하이닉스','000660','1,124,000원',-2.85,['ASML 장비 약 70억 달러 구매 계획']],
