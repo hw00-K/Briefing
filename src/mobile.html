@@ -106,7 +106,7 @@ footer{padding-bottom:80px}
 
 <header class="band" style="padding-bottom:12px"><div class="wrap top">
  <h1>모닝 브리핑</h1>
- <div class="d">2027.01.01 금 · 제17호 · 매일 07시 갱신</div>
+ <div class="d">2027.01.02 토 · 제18호 · 매일 07시 갱신</div>
 </div></header>
 
 <nav><div class="scroll">
@@ -118,7 +118,7 @@ footer{padding-bottom:80px}
 
 <section class="band" id="mkt"><div class="wrap">
  <div class="g k4" id="kpi"></div>
- <p class="hd">새해 첫날 칩 수출통제법 발효 → <i>美 증시 4일 연속 하락으로 마감</i> · 이란 공습 재개 검토에 유가 급등</p>
+ <p class="hd">칩법 발효, 中 "먼저 경고 후 단계 대응" → <i>이 대통령 신년사 "양극화 완화·AI 기본사회"</i> · 1/4(월) 새해 첫 거래</p>
  <div class="g c2" style="margin-top:14px">
   <div class="pn"><h3>관심 종목 등락률</h3><div class="lg"><span class="up">■ 상승</span><span class="dn">■ 하락</span><span>미 12/31 · 한 12/30 종가(12/31 휴장)</span></div><div id="bars"></div></div>
   <div class="g" style="align-content:start">
@@ -133,7 +133,7 @@ footer{padding-bottom:80px}
 <section class="band" id="news" style="background:#0c0d0f"><div class="wrap">
  <h2>뉴스 한 줄</h2>
  <div class="nw" id="nw"></div>
- <p class="src">출처: <a href="https://biz.heraldcorp.com/article/10981556">헤럴드경제</a> · <a href="https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026">Benzinga</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html">Yahoo Finance(NYT 인용)</a></p>
+ <p class="src">출처: <a href="https://ddaily.co.kr/page/view/2027010105314434099">디지털데일리(신년사)</a> · <a href="https://aiweekly.co/alerts/china-plans-early-warning-response-to-us-chip-law-advisers-say">AI Weekly(블룸버그 인용)</a> · <a href="https://www.zerohedge.com/geopolitical/xi-rings-new-year-taiwan-reunification-talk-chip-bill-donroe-doctrine-push-world">ZeroHedge(로이터 인용)</a> · <a href="https://biz.heraldcorp.com/article/10981556">헤럴드경제</a></p>
 </div></section>
 
 <section class="band" id="co"><div class="wrap">
@@ -180,20 +180,19 @@ $('heat').innerHTML=heat.map(([n,v,s])=>{if(v===null)return `<div style="backgro
 const fl=[['개인',1.14],['외국인',-0.25],['기관',-0.92]];
 $('flow').innerHTML=fl.map(([n,v])=>{const w=Math.abs(v)/1.2*50,p=v>=0;return `<div class="row"><span>${n}</span><span class="tr"><i style="${p?'left':'right'}:50%;width:${w}%;background:var(${p?'--up':'--dn'})"></i></span><span class="v ${cl(v)}">${v>0?'+':'−'}${Math.abs(v)<0.01?(Math.abs(v)*10000).toFixed(0)+'억':Math.abs(v).toFixed(2)+'조'}</span></div>`}).join('');
 
-$('cal').innerHTML=[['1/1 금','칩 수출통제법 발효 · 美 정제구리 관세 15% · 한·미 휴장'],['1/4 월','한·미 새해 첫 거래'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','CES 2027'],['2028','구리 관세 30%로 인상']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
+$('cal').innerHTML=[['1/4 월','한·미 새해 첫 거래'],['1/5 화','앤트로픽 보호예수 추가 해제'],['1월 초','테슬라 4분기 인도량 발표'],['1월 초','CES 2027'],['2028','美 구리 관세 30%로 인상']].map(([d,t])=>`<div><b>${d}</b>${t}</div>`).join('');
 
 $('nw').innerHTML=[
- ['정치','美 대중 칩 수출통제법 오늘(1/1) 발효'],
- ['정치','NYT "트럼프, 이란 대규모 공습 재개 검토"'],
- ['정치','中 반격 카드: 희토류·AI 부품·美 농산물 구매 축소 거론'],
- ['경제','美 증시 4거래일 연속 하락으로 2026년 마감'],
- ['경제','이란 공습 재개 보도에 국제유가 급등'],
- ['경제','美 신규 실업수당 18.8만 건(예상 19만)'],
- ['사회','美, 중국산 자동차 금지 조치 발표'],
- ['산업','美 정제구리 수입에 15% 관세, 구리 선물 +9.9%'],
- ['산업','칩법: AI 칩 위치 추적·원격 접속 차단 의무화'],
- ['IT','앤트로픽 −5.65%, CEO "1월 보안 연구 인력 확대"'],
- ['IT','日·네덜란드에 장비 통제 美 수준 요구(매치법)'],
+ ['정치','이 대통령 신년사 "K자형 성장 극복, 양극화 완화"'],
+ ['정치','시진핑 신년사, 대만 통일 4년 연속 언급'],
+ ['정치','中 자문단 "칩법에 먼저 경고, 시행 시 강경 대응"(블룸버그)'],
+ ['경제','신년사 3대 민생 과제: 주거·일자리·서민금융'],
+ ['경제','美 정제구리 관세 15% 시행'],
+ ['경제','로이터 "中, 희토류 수출 전면 금지 검토"'],
+ ['사회','美, 이란 공습 재개 검토(NYT) 긴장 지속'],
+ ['산업','美 대중 칩 수출통제법 새해 발효'],
+ ['IT','이 대통령 "모두의 AI로 AI 주권·AI 기본사회"'],
+ ['IT','칩법: AI 칩 위치 추적·원격 접속 차단 의무화'],
  ['기계','현대차그룹 로봇·자율주행 CES 공개 앞둬'],
  ['BCI','뉴럴링크 ALS 등록 임상 준비(지속)']
 ].map(([c,t])=>`<div><span class="chip">${c}</span><p>${t}</p></div>`).join('');
